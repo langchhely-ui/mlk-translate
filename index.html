@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MLK Translate - បកប្រែភាសា</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+  <!-- Background Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fas fa-language"></i>
+      </div>
+      <div class="logo-text">
+        <span class="logo-main">MLK</span>
+        <span class="logo-sub">Translate</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <span class="badge">បកប្រែឥតគិតថ្លៃ</span>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="main-content">
+    <div class="hero-text">
+      <h1>បកប្រែភាសា<span class="highlight"> ងាយស្រួល</span></h1>
+      <p>គាំទ្រភាសារចិន អង់គ្លេស ថៃ វៀតណាម ជប៉ុន កូរ៉េ និងច្រើនទៀត → <strong>ភាសាខ្មែរ</strong></p>
+    </div>
+
+    <!-- Translator Card -->
+    <div class="translator-card">
+
+      <!-- Language Selector Bar -->
+      <div class="lang-bar">
+        <div class="lang-select-wrap">
+          <label>ភាសាប្រភព</label>
+          <select id="sourceLang">
+            <option value="auto">🔍 រកស្វ័យប្រវត្តិ</option>
+            <option value="en">🇬🇧 អង់គ្លេស</option>
+            <option value="zh-CN">🇨🇳 ចិន (អក្សរកាត់)</option>
+            <option value="zh-TW">🇹🇼 ចិន (អក្សរពេញ)</option>
+            <option value="th">🇹🇭 ថៃ</option>
+            <option value="vi">🇻🇳 វៀតណាម</option>
+            <option value="ja">🇯🇵 ជប៉ុន</option>
+            <option value="ko">🇰🇷 កូរ៉េ</option>
+            <option value="fr">🇫🇷 បារាំង</option>
+            <option value="de">🇩🇪 អាល្លឺម៉ង់</option>
+            <option value="es">🇪🇸 អេស្ប៉ាញ</option>
+            <option value="ru">🇷🇺 រុស្ស៊ី</option>
+            <option value="ar">🇸🇦 អារ៉ាប់</option>
+            <option value="pt">🇵🇹 ព័រទុយហ្គាល់</option>
+            <option value="it">🇮🇹 អ៊ីតាលី</option>
+            <option value="hi">🇮🇳 ហិណ្ឌូ</option>
+            <option value="ms">🇲🇾 ម៉ាឡេស៊ី</option>
+            <option value="id">🇮🇩 ឥណ្ឌូនេស៊ី</option>
+          </select>
+        </div>
+
+        <button class="swap-btn" id="swapBtn" title="ប្តូរភាសា">
+          <i class="fas fa-arrow-right-arrow-left"></i>
+        </button>
+
+        <div class="lang-select-wrap">
+          <label>ភាសាគោលដៅ</label>
+          <select id="targetLang">
+            <option value="km" selected>🇰🇭 ខ្មែរ</option>
+            <option value="en">🇬🇧 អង់គ្លេស</option>
+            <option value="zh-CN">🇨🇳 ចិន (អក្សរកាត់)</option>
+            <option value="zh-TW">🇹🇼 ចិន (អក្សរពេញ)</option>
+            <option value="th">🇹🇭 ថៃ</option>
+            <option value="vi">🇻🇳 វៀតណាម</option>
+            <option value="ja">🇯🇵 ជប៉ុន</option>
+            <option value="ko">🇰🇷 កូរ៉េ</option>
+            <option value="fr">🇫🇷 បារាំង</option>
+            <option value="de">🇩🇪 អាល្លឺម៉ង់</option>
+            <option value="es">🇪🇸 អេស្ប៉ាញ</option>
+            <option value="ru">🇷🇺 រុស្ស៊ី</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- File Drop Zone -->
+      <div class="file-drop-zone" id="fileDropZone">
+        <input type="file" id="fileInput" accept=".srt,.txt,.sub,.ass,.ssa,.vtt,.csv,.md,.json" hidden multiple />
+        <div class="drop-content" id="dropContent">
+          <div class="drop-icon">
+            <i class="fas fa-file-arrow-up"></i>
+          </div>
+          <p class="drop-title">ទាញហ្វាលមកដាក់ត្រង់នេះ</p>
+          <p class="drop-sub">ឬ <button class="browse-btn" id="browseBtn">ជ្រើសរើសហ្វាល</button></p>
+          <div class="drop-formats">
+            <span class="fmt-tag">SRT</span>
+            <span class="fmt-tag">TXT</span>
+            <span class="fmt-tag">SUB</span>
+            <span class="fmt-tag">ASS</span>
+            <span class="fmt-tag">VTT</span>
+            <span class="fmt-tag">CSV</span>
+            <span class="fmt-tag">MD</span>
+            <span class="fmt-tag">JSON</span>
+          </div>
+        </div>
+        <!-- File loaded info -->
+        <div class="file-info hidden" id="fileInfo">
+          <i class="fas fa-file-lines file-info-icon"></i>
+          <div class="file-info-details">
+            <span class="file-name" id="fileName"></span>
+            <span class="file-size" id="fileSize"></span>
+          </div>
+          <button class="file-remove-btn" id="fileRemoveBtn" title="លុបហ្វាល">
+            <i class="fas fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Text Areas -->
+      <div class="text-panels">
+
+        <!-- Input Panel -->
+        <div class="panel input-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-pen-to-square"></i> សរសេរអត្ថបទ</span>
+            <div class="panel-actions">
+              <button class="icon-btn" id="pasteBtn" title="បិទភ្ជាប់">
+                <i class="fas fa-paste"></i>
+              </button>
+              <button class="icon-btn" id="clearBtn" title="លុប">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          <textarea
+            id="inputText"
+            placeholder="សរសេរ ឬបិទភ្ជាប់អត្ថបទដែលអ្នកចង់បកប្រែ..."
+            spellcheck="false"
+          ></textarea>
+          <div class="panel-footer">
+            <span class="char-count"><span id="charCount">0</span> តួអក្សរ</span>
+            <button class="speak-btn" id="speakInputBtn" title="ស្តាប់សំឡេង">
+              <i class="fas fa-volume-high"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Translate Button (center) -->
+        <div class="translate-center">
+          <button class="translate-btn" id="translateBtn">
+            <i class="fas fa-wand-magic-sparkles"></i>
+            <span>បកប្រែ</span>
+          </button>
+          <p class="auto-hint">ឬចុច Ctrl+Enter</p>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="panel output-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-language"></i> លទ្ធផលបកប្រែ</span>
+            <div class="panel-actions">
+              <button class="icon-btn" id="copyBtn" title="ចម្លង">
+                <i class="fas fa-copy"></i>
+              </button>
+              <button class="icon-btn" id="downloadBtn" title="ទាញយកហ្វាល">
+                <i class="fas fa-download"></i>
+              </button>
+              <button class="icon-btn" id="speakOutputBtn" title="ស្តាប់សំឡេង">
+                <i class="fas fa-volume-high"></i>
+              </button>
+            </div>
+          </div>
+          <div class="output-text" id="outputText">
+            <div class="placeholder-output">
+              <i class="fas fa-globe"></i>
+              <p>លទ្ធផលបកប្រែនឹងបង្ហាញនៅទីនេះ...</p>
+            </div>
+          </div>
+          <div class="panel-footer">
+            <span id="detectedLang" class="detected-lang"></span>
+            <span id="copySuccess" class="copy-success hidden">
+              <i class="fas fa-check"></i> បានចម្លង!
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Translate Button (mobile) -->
+      <button class="translate-btn-mobile" id="translateBtnMobile">
+        <i class="fas fa-wand-magic-sparkles"></i> បកប្រែ
+      </button>
+
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="feature-card">
+        <i class="fas fa-bolt"></i>
+        <h3>លឿន</h3>
+        <p>បកប្រែក្នុងពេលភ្លាម</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-globe-asia"></i>
+        <h3>ច្រើនភាសា</h3>
+        <p>គាំទ្រ 17+ ភាសា</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-file-arrow-up"></i>
+        <h3>ទាញហ្វាល</h3>
+        <p>SRT, TXT, VTT, SUB...</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-volume-high"></i>
+        <h3>សំឡេង</h3>
+        <p>ស្តាប់ការបញ្ចេញសំឡេង</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-mobile-screen"></i>
+        <h3>Responsive</h3>
+        <p>ប្រើបានទាំងទូរស័ព្ទ</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 <strong>MLK Translate</strong> · បង្កើតដោយ Kiro AI</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Export Modal -->
+  <div class="modal-overlay" id="exportModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fas fa-file-export"></i>
+          <span>ទាញយកហ្វាល</span>
+        </div>
+        <button class="modal-close" id="modalClose"><i class="fas fa-xmark"></i></button>
+      </div>
+
+      <p class="modal-desc">ជ្រើសរើសប្រភេទហ្វាលដែលអ្នកចង់ទាញយក</p>
+
+      <div class="export-formats">
+
+        <button class="export-btn" data-format="srt">
+          <div class="export-icon" style="background:linear-gradient(135deg,#6C63FF,#8B85FF)">
+            <i class="fas fa-closed-captioning"></i>
+          </div>
+          <div class="export-info">
+            <span class="export-name">SRT</span>
+            <span class="export-desc">Subtitle ភាពយន្ត</span>
+          </div>
+          <i class="fas fa-download export-arrow"></i>
+        </button>
+
+        <button class="export-btn" data-format="vtt">
+          <div class="export-icon" style="background:linear-gradient(135deg,#43E97B,#38F9D7)">
+            <i class="fas fa-tv"></i>
+          </div>
+          <div class="export-info">
+            <span class="export-name">VTT</span>
+            <span class="export-desc">Web Subtitle (HTML5)</span>
+          </div>
+          <i class="fas fa-download export-arrow"></i>
+        </button>
+
+        <button class="export-btn" data-format="txt">
+          <div class="export-icon" style="background:linear-gradient(135deg,#FA709A,#FEE140)">
+            <i class="fas fa-file-lines"></i>
+          </div>
+          <div class="export-info">
+            <span class="export-name">TXT</span>
+            <span class="export-desc">អត្ថបទធម្មតា</span>
+          </div>
+          <i class="fas fa-download export-arrow"></i>
+        </button>
+
+        <button class="export-btn" data-format="sub">
+          <div class="export-icon" style="background:linear-gradient(135deg,#4FACFE,#00F2FE)">
+            <i class="fas fa-film"></i>
+          </div>
+          <div class="export-info">
+            <span class="export-name">SUB</span>
+            <span class="export-desc">MicroDVD Subtitle</span>
+          </div>
+          <i class="fas fa-download export-arrow"></i>
+        </button>
+
+        <button class="export-btn" data-format="ass">
+          <div class="export-icon" style="background:linear-gradient(135deg,#F093FB,#F5576C)">
+            <i class="fas fa-wand-sparkles"></i>
+          </div>
+          <div class="export-info">
+            <span class="export-name">ASS / SSA</span>
+            <span class="export-desc">Advanced Subtitle</span>
+          </div>
+          <i class="fas fa-download export-arrow"></i>
+        </button>
+
+        <button class="export-btn" data-format="csv">
+          <div class="export-icon" style="background:linear-gradient(135deg,#11998E,#38EF7D)">
+            <i class="fas fa-table"></i>
+          </div>
+          <div class="export-info">
+            <span class="export-name">CSV</span>
+            <span class="export-desc">Spreadsheet / Excel</span>
+          </div>
+          <i class="fas fa-download export-arrow"></i>
+        </button>
+
+      </div>
+
+      <div class="modal-filename">
+        <label><i class="fas fa-file-signature"></i> ឈ្មោះហ្វាល</label>
+        <input type="text" id="exportFileName" placeholder="translated_km" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
